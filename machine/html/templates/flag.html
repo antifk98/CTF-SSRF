@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Gateway de Administración</title>
+</head>
+<body>
+    <h1>Panel Interno - Gateway</h1>
+    
+    <?php if ($is_local): ?>
+        <div style="background-color: #d4edda; padding: 10px; border: 1px solid #c3e6cb;">
+            <p>Autenticación local exitosa. Aquí tienes tu flag de usuario:</p>
+            <p><strong><?php echo $user_flag; ?></strong></p>
+        </div>
+    <?php else: ?>
+        <div style="background-color: #f8d7da; padding: 10px; border: 1px solid #f5c6cb;">
+            <p>Acceso denegado. Este panel solo es accesible desde <code>127.0.0.1</code>.</p>
+        </div>
+    <?php endif; ?>
+
+    <hr>
+    <h3>Herramienta de Diagnóstico (Proxy HTTP)</h3>
+    <p>Utilice el parámetro <code>?url=</code> para verificar el estado de los servicios internos.</p>
+    <p><em>Ejemplo: <code>?url=http://localhost:80</code></em></p>
+</body>
+</html>

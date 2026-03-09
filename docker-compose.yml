@@ -1,0 +1,31 @@
+version: '3.8'
+
+networks:
+  ctf_net:
+    name: unai_net  # <--- Añadimos esta línea para forzar el nombre
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 10.42.7.0/24
+
+services:
+  machine:
+    build: ./machine
+    container_name: ${MACHINENAME:-Unai}_gateway
+    networks:
+      ctf_net:
+        ipv4_address: 10.42.7.10
+    ports:
+      - "${PORTOUT:-2222}:${PORTIN:-22}" # Expone el puerto SSH
+    restart: always
+
+  backend:
+    image: python:3.9-alpine
+    container_name: ${MACHINENAME:-Unai}_backend
+    networks:
+      ctf_net:
+        ipv4_address: 10.42.7.20
+    volumes:
+      - ./flag:/app/flag # Montamos la carpeta flag por defecto del sistema
+    command: sh -c "cd /app && python -m http.server 5000"
+    restart: always
