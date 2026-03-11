@@ -2,7 +2,7 @@ version: '3.8'
 
 networks:
   ctf_net:
-    name: unai_net  # <--- Añadimos esta línea para forzar el nombre
+    name: unai_net
     driver: bridge
     ipam:
       config:
@@ -11,21 +11,28 @@ networks:
 services:
   machine:
     build: ./machine
-    container_name: ${MACHINENAME:-Unai}_gateway
+    container_name: ${MACHINENAME:-unai}_gateway
     networks:
       ctf_net:
         ipv4_address: 10.42.7.10
     ports:
-      - "${PORTOUT:-2222}:${PORTIN:-22}" # Expone el puerto SSH
+      - "${PORTOUT:-2222}:${PORTIN:-22}"
     restart: always
 
   backend:
-    image: python:3.9-alpine
-    container_name: ${MACHINENAME:-Unai}_backend
+    image: debian:bullseye-slim
+    container_name: ${MACHINENAME:-unai}_backend
     networks:
       ctf_net:
         ipv4_address: 10.42.7.20
-    volumes:
-      - ./flag:/app/flag # Montamos la carpeta flag por defecto del sistema
-    command: sh -c "cd /app && python -m http.server 5000"
+    # Configuramos SSH, contraseñas, sudo vulnerable (find) y el servidor Python en el puerto 8888
+    command: >
+      sh -c "apt-get update && apt-get install -y openssh-server python3 sudo &&
+      useradd -m -s /bin/bash admin && echo 'admin:superman123' | chpasswd &&
+      echo 'admin ALL=(ALL) NOPASSWD: /usr/bin/find' >> /etc/sudoers &&
+      mkdir -p /run/sshd && /usr/sbin/sshd &&
+      echo 'unai{p1v0t1ng_m4st3r_ssh}' > /home/admin/flag_user2.txt &&
+      mkdir /root_flag && echo 'unai{r00t_pr1v3sc_0wn3d}' > /root_flag/flag_root.txt &&
+      mkdir /app && echo 'SSH interno activo. Posibles claves admin: 123456, password, admin, superman123, qwerty' > /app/index.html &&
+      cd /app && python3 -m http.server 8888"
     restart: always

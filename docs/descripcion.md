@@ -1,12 +1,15 @@
-# Reto Unai: SSRF y Pivoting Interno
+# Reto Unai: SSRF Avanzado, Pivoting y Escalada
 
 ## Descripción general
-En este CTF pondrás a prueba tus habilidades de enumeración local y explotación web. Tienes acceso a una máquina expuesta (Gateway) mediante **SSH** usando las credenciales `user1:user1`.
+[cite_start]En esta práctica se pretende que el estudiantado profundice en técnicas de pivoting, scripting para automatización de ataques y explotación de servicios internos. Tendrá acceso inicial a una máquina expuesta (Gateway) mediante **SSH** (`user1:user1`).
 
-Una vez dentro, encontrarás un servicio web corriendo localmente. Tu objetivo consta de dos partes:
+### Objetivos
+1. **Flag de Usuario 1:** Identificar y acceder a un panel administrativo local en el Gateway que restringe el acceso externo.
+2. **Enumeración y Bypass:** El Gateway dispone de una herramienta de diagnóstico web protegida por un WAF (Web Application Firewall). Deberá encontrar la forma de evadir las restricciones de red para alcanzar la infraestructura interna (`10.42.7.0/24`).
+3. **Escaneo y Fuerza Bruta:** Existe un servidor Backend (`10.42.7.20`) ejecutando un servicio en un puerto no estándar. [cite_start]Deberá localizarlo y obtener credenciales de acceso mediante el uso de diccionarios[cite: 33]. [cite_start]Se recomienda el uso de herramientas como `hydra` o `ncat`[cite: 85, 94].
+4. **Flag de Usuario 2:** Acceder mediante SSH al Backend tras obtener las credenciales válidas.
+5. **Flag de Root:** Una vez dentro del Backend, deberá realizar una escalada de privilegios analizando configuraciones de `sudo` mal configuradas.
 
-1. **Flag de Usuario:** El servicio web local deniega el acceso, exigiendo que la petición parezca venir desde una interfaz de confianza. Deberás interactuar con este servicio desde dentro de la máquina SSH para obtener la primera flag.
-2. **Flag de Root:** Dentro de la red interna del sistema (`10.42.7.0/24`) existe una máquina oculta (Backend) que aloja el archivo `flag.txt`. Utiliza una funcionalidad de diagnóstico en la web del Gateway para forzar al servidor a realizar una petición en tu nombre (SSRF) hacia la máquina oculta por el puerto 5000 y recuperar el archivo `/flag/flag.txt`.
-
-## Entrega
-Se deben entregar la **flag de usuario** (obtenida en el HTML) y la **flag de root** (contenida en el archivo `flag.txt` del backend).
+## Restricciones y Notas
+* [cite_start]Al igual que en prácticas anteriores, no es necesario utilizar diccionarios externos; la información necesaria se encuentra dentro del entorno[cite: 99].
+* [cite_start]El uso de `sshpass` puede facilitar la automatización de sus scripts[cite: 91].

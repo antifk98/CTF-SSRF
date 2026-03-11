@@ -1,13 +1,18 @@
 <?php
 $user_flag = "unai{flag_usu4r10_l0c4l}";
 
-// 1. Vulnerabilidad SSRF
+// 1. Vulnerabilidad SSRF con WAF
 if (isset($_GET['url'])) {
     $url = $_GET['url'];
-    // file_get_contents actuará como un proxy vulnerable
+    
+    // WAF: Bloquea intentos obvios de escanear la red interna
+    if (preg_match('/(10\.|127\.|192\.|172\.|localhost)/i', $url)) {
+        die("<strong style='color:red;'>[WAF BLOCKED] Intento de acceso a IP interna detectado. Su IP ha sido registrada.</strong>");
+    }
+
     $content = @file_get_contents($url);
     if ($content === FALSE) {
-        echo "Error: No se pudo conectar a " . htmlspecialchars($url);
+        echo "Error: Timeout o puerto cerrado en " . htmlspecialchars($url);
     } else {
         echo $content;
     }

@@ -1,7 +1,7 @@
 #!/bin/bash
-# Actualizamos e instalamos SSH, PHP y cURL
+# Actualizamos e instalamos SSH, PHP, cURL y Hydra (para el ataque)
 apt-get update
-apt-get install -y openssh-server php-cli curl iproute2
+apt-get install -y openssh-server php-cli curl iproute2 hydra
 
 # Configuramos SSH y el usuario
 mkdir /var/run/sshd
